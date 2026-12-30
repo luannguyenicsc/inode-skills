@@ -5,8 +5,7 @@ thao tác trên **inode**, cổng khách hàng và bảng điều khiển VPS c�
 và khoá API cá nhân.
 
 Agent dùng skill này có thể: xem dịch vụ, hoá đơn, số dư; bật tắt, khởi động lại, cài lại, sao lưu máy chủ VPS;
-gửi và trả lời ticket; đặt hàng và trả hoá đơn bằng số dư. Nhân viên ICSC có khoá mang quyền `admin.*` dùng được
-cả phần quản trị.
+gửi và trả lời ticket; đặt hàng và trả hoá đơn bằng số dư. Skill này dành cho khách hàng; không có phần quản trị.
 
 ## Cài
 
@@ -59,7 +58,6 @@ Những việc đó người dùng tự làm trên web.
 | `skills/inode/references/servers.md` | Máy chủ VPS: trạng thái, nguồn, cài lại, sao lưu |
 | `skills/inode/references/billing.md` | Dịch vụ, hoá đơn, VietQR, số dư, đặt hàng |
 | `skills/inode/references/tickets.md` | Hỗ trợ |
-| `skills/inode/references/admin.md` | Phần quản trị (khoá nhân viên) |
 | `skills/inode/references/staging.md` | Khác biệt khi thử trên staging nội bộ |
 | `.claude-plugin/` | Manifest plugin và marketplace cho Claude Code |
 

@@ -6,8 +6,7 @@ tài khoản thử do người dùng cung cấp.
 
 Khác production:
 
-- Không có chuyển khoản thật: hoá đơn được "trả" khi nhân viên ghi nhận thanh toán tay
-  (`POST /api/admin/invoices/{id}/payments`) trên trang quản trị. Agent của khách chỉ cần tạo hoá đơn rồi báo
+- Không có chuyển khoản thật: hoá đơn được "trả" khi ICSC ghi nhận thanh toán tay. Agent chỉ cần tạo hoá đơn rồi báo
   số hoá đơn cho người thử.
 - Mail không gửi ra ngoài: xem ở Mailpit (cổng 8025 trên máy staging).
 - Máy chủ tạo trên Proxmox dev (pve-dev01), tài nguyên nhỏ; cài lại và sao lưu có thể chậm hơn production.

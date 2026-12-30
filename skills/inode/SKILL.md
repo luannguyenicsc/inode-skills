@@ -7,7 +7,7 @@ description: Thao tác trên cổng khách hàng và bảng điều khiển VPS 
 
 inode là hệ thống thu tiền và bảng điều khiển VPS của ICSC. Mọi thao tác đi qua API JSON ở `$INODE_URL/api`
 với header `Authorization: Bearer $INODE_API_KEY`. Khoá API do người dùng tạo ở Tài khoản → Bảo mật → Khoá API,
-mang các phạm vi `read`, `servers`, `tickets`, `billing` (và quyền `admin.*` nếu là nhân viên).
+mang các phạm vi `read`, `servers`, `tickets`, `billing`.
 
 ## Trước khi làm gì
 
@@ -21,7 +21,6 @@ mang các phạm vi `read`, `servers`, `tickets`, `billing` (và quyền `admin.
    - `references/servers.md`: máy chủ VPS (trạng thái, nguồn, cài lại, sao lưu, hostname).
    - `references/billing.md`: dịch vụ, hoá đơn, chuyển khoản VietQR, số dư, đặt hàng, đổi gói, huỷ.
    - `references/tickets.md`: hỗ trợ.
-   - `references/admin.md`: chỉ khi khoá có quyền nhân viên.
    - `references/staging.md`: khi làm trên bản staging nội bộ.
 
 ## Quy tắc an toàn (bắt buộc)
