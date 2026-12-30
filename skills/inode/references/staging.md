@@ -1,7 +1,8 @@
 # Bản staging nội bộ
 
-Staging dùng để thử, dữ liệu đã ẩn danh, không có tiền thật, chỉ vào được từ mạng văn phòng ICSC. Địa chỉ
-và tài khoản thử lấy từ người quản trị (tài liệu `docs/STAGING.md` trong repo inode).
+Chỉ đọc mục này khi `INODE_URL` người dùng đưa không phải `https://my.inode.vn` (ví dụ một địa chỉ IP nội bộ).
+Staging là bản thử của ICSC: dữ liệu đã ẩn danh, không có tiền thật, chỉ vào được từ mạng văn phòng. Địa chỉ và
+tài khoản thử do người dùng cung cấp.
 
 Khác production:
 

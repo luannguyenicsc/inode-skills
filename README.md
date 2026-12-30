@@ -24,6 +24,14 @@ curl -fsSL https://raw.githubusercontent.com/luannguyenicsc/inode-skills/main/in
 # Công cụ không phải Claude Code: SKILLS_DIR=~/.codex/skills sh install.sh
 ```
 
+**Không muốn chạy script** (một số agent chặn `curl | sh`): clone repo rồi chép thư mục `skills/inode` vào thư mục
+skill của công cụ (`~/.claude/skills/inode`, `~/.codex/skills/inode`…).
+
+```sh
+git clone --depth 1 https://github.com/luannguyenicsc/inode-skills /tmp/inode-skills
+cp -r /tmp/inode-skills/skills/inode ~/.claude/skills/inode
+```
+
 Hoặc tải thẳng từ trang inode: `https://my.inode.vn/agents` (bản ở đó luôn khớp với API đang chạy).
 
 ## Dùng

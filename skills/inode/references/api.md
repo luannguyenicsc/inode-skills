@@ -19,10 +19,13 @@
 | 429 | `throttled` | Quá nhiều yêu cầu; chờ `Retry-After` giây |
 | 503 | `maintenance` | Đang bảo trì; thử lại sau `Retry-After` |
 
-- Phân trang: `?page=1&per_page=50` (tối đa 200); tổng số ở header `X-Total-Count`. Một số danh sách dùng
-  `limit`/`offset`, xem OpenAPI.
+- Phân trang: `?page=1&per_page=50` (`per_page` trên 200 bị hạ xuống 200, không báo lỗi); tổng số ở header
+  `X-Total-Count`. `GET /api/servers` và `GET /api/tickets` trả cả danh sách, không phân trang. Một số danh sách
+  dùng `limit`/`offset`, xem OpenAPI.
 - Thời gian: ISO 8601 UTC (`2026-12-30T04:00:00Z`); hiển thị cho người dùng theo giờ Việt Nam.
 - Tiền: chuỗi số thập phân kèm `currency` (VND không có số lẻ). Không tự cộng trừ để báo giá.
-- Tài khoản: `GET /api/me` (mọi khoá đọc được, không cần phạm vi; dùng để thử kết nối). `GET /api/notifications`, `POST /api/notifications/read` `{"id": <một thông báo>}` hoặc `{}` (tất cả)
+- Tài khoản: `GET /api/me` (mọi khoá đọc được, không cần phạm vi; dùng để thử kết nối). Khi xác thực bằng khoá,
+  trả thêm `api_key: {"id", "name", "scopes": [...], "expires_at"}`; `scopes` gồm `read|servers|tickets|billing`
+  và, với nhân viên, các quyền `admin.*` khoá mang. `GET /api/notifications`, `POST /api/notifications/read` `{"id": <một thông báo>}` hoặc `{}` (tất cả)
   (phạm vi `read`).
 - Khoá API được ghi lại lần dùng cuối và IP; mọi thao tác của khoá nhân viên vào nhật ký với số khoá.

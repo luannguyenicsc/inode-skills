@@ -3,10 +3,13 @@
 ## Xem
 
 - `GET /api/services`, `GET /api/services/{id}`: gói, chu kỳ, giá, ngày hết hạn, trạng thái (`pending`,
-  `active`, `suspended`, `cancelled`, `terminated`), máy chủ kèm theo.
-- `GET /api/invoices` (lọc `status=pending|paid|cancelled`), `GET /api/invoices/{id}` (cũng nhận số như `INV-70`):
-  dòng hàng, thuế, tổng, đã trả, còn lại.
-- `GET /api/credits`: số dư ví theo tiền tệ; `GET /api/credits/ledger`: sổ cái.
+  `active`, `suspended`, `cancelled`). Không có máy chủ trong đó: lấy máy từ `GET /api/servers` theo `service_id`
+  (xem `servers.md`).
+- `GET /api/invoices` (lọc `status=pending|paid|cancelled`), `GET /api/invoices/{id}` (`{id}` là số, hoặc số
+  hoá đơn như `INV-70`): dòng hàng, thuế, tổng, đã trả, còn lại. Các đường dẫn con (`/sepay`, `/pay-with-credits`,
+  `/sepay/claim`) chỉ nhận `id` số.
+- `GET /api/credits`: danh sách số dư theo tiền tệ (`[{"currency", "amount"}]`); `[]` là không có số dư hoặc
+  trang chưa bật ví. `GET /api/credits/ledger`: sổ cái.
 - `GET /api/catalog`, `GET /api/catalog/{category}/{product}`: sản phẩm và gói; giá đã gồm những gì xem
   trường trả về, không tự cộng thuế.
 
@@ -14,8 +17,9 @@
 
 1. Chuyển khoản VietQR (cách thường dùng): `GET /api/invoices/{id}/sepay` → số tài khoản, ngân hàng, số tiền,
    **nội dung chuyển khoản** (phải ghi đúng để hệ thống ghép tự động), ảnh QR. Agent đưa thông tin cho người
-   dùng tự chuyển; tiền về thì hoá đơn tự `paid`, dịch vụ tự kích hoạt. Người dùng đã chuyển mà chưa thấy:
-   `POST /api/invoices/{id}/sepay/claim` (không body) để báo nhân viên đối soát.
+   dùng tự chuyển; tiền về thì hoá đơn tự `paid`, dịch vụ tự kích hoạt. Chỉ khi người dùng khẳng định đã chuyển
+   mà hoá đơn chưa `paid`: `POST /api/invoices/{id}/sepay/claim` (không body) để nhân viên đối soát tay; đừng gọi
+   theo suy đoán.
 2. Bằng số dư (khi trang bật ví và đủ tiền): `POST /api/invoices/{id}/pay-with-credits`. **Tốn tiền: xác nhận
    hoá đơn và số tiền trước.**
 3. Nạp số dư: `POST /api/credits` `{"currency": "VND", "amount": "..."}` tạo hoá đơn nạp, trả như mục 1.

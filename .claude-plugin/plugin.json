@@ -1,6 +1,6 @@
 {
   "name": "inode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Quản lý VPS, hoá đơn, ticket trên inode (cổng khách hàng của ICSC) bằng khoá API cá nhân.",
   "author": {
     "name": "ICSC",

@@ -9,7 +9,7 @@
       "name": "inode",
       "source": "./",
       "description": "Quản lý VPS, hoá đơn, ticket trên inode (my.inode.vn) bằng khoá API cá nhân.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "keywords": ["inode", "icsc", "vps", "proxmox", "billing", "agent-skills"]
     }
   ]

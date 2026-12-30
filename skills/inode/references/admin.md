@@ -14,7 +14,7 @@ Làm trên trang quản trị.
 |---|---|
 | Tìm khách | `GET /api/admin/users?search=...` (`admin.users.viewAny`), `GET /api/admin/users/{id}` |
 | Dịch vụ | `GET /api/admin/services?q=...`, `GET /api/admin/services/{id}` (`admin.services.viewAny`); đổi trạng thái `POST .../status`, gia hạn `POST .../renew`, sửa hết hạn `PUT .../expiry` (`admin.services.update`) |
-| Hoá đơn | `GET /api/admin/invoices?status=pending` (`admin.invoices.viewAny`); ghi nhận thanh toán tay `POST /api/admin/invoices/{id}/payments` `{"amount", "transaction_id"}` (`admin.invoices.update`): **chạm tiền, xác nhận số hoá đơn và số tiền** |
+| Hoá đơn | `GET /api/admin/invoices?status=pending` (`admin.invoices.viewAny`); ghi nhận thanh toán tay `POST /api/admin/invoices/{id}/payments` `{"amount", "method": "cash|bank_transfer|offset|other", "received_on": "YYYY-MM-DD", "transaction_id"}` (`admin.invoices.update`): **chạm tiền, xác nhận số hoá đơn và số tiền** |
 | Ticket | `GET /api/admin/tickets?status=open` (`admin.tickets.viewAny`); trả lời `POST /api/admin/tickets/{id}/messages`, đổi trạng thái/phòng ban `PUT /api/admin/tickets/{id}` (`admin.tickets.update`) |
 | Đơn hàng, huỷ | `GET /api/admin/orders`, `GET /api/admin/cancellations`, xử lý `POST /api/admin/cancellations/{id}/process` |
 | SePay | `GET /api/admin/sepay/transfers` (giao dịch chưa ghép), `POST .../{id}/preview` rồi `.../settle` để ghép tay (`admin.sepay.transfers.reconcile`): **chạm tiền, xác nhận** |
