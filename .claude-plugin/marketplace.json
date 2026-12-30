@@ -1,0 +1,16 @@
+{
+  "name": "inode-skills",
+  "owner": { "name": "ICSC", "url": "https://inode.vn" },
+  "metadata": {
+    "description": "Skill cho agent AI thao tác trên inode (cổng khách hàng và bảng điều khiển VPS của ICSC) qua API."
+  },
+  "plugins": [
+    {
+      "name": "inode",
+      "source": "./",
+      "description": "Quản lý VPS, hoá đơn, ticket trên inode (my.inode.vn) bằng khoá API cá nhân.",
+      "version": "1.0.0",
+      "keywords": ["inode", "icsc", "vps", "proxmox", "billing", "agent-skills"]
+    }
+  ]
+}

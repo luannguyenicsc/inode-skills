@@ -1,0 +1,21 @@
+{
+  "name": "inode",
+  "version": "1.0.0",
+  "description": "Quản lý VPS, hoá đơn, ticket trên inode (cổng khách hàng của ICSC) bằng khoá API cá nhân.",
+  "author": {
+    "name": "ICSC",
+    "url": "https://inode.vn"
+  },
+  "homepage": "https://my.inode.vn/agents",
+  "repository": "https://github.com/luannguyenicsc/inode-skills",
+  "license": "MIT",
+  "keywords": [
+    "inode",
+    "icsc",
+    "vps",
+    "proxmox",
+    "billing",
+    "agent-skills"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}
